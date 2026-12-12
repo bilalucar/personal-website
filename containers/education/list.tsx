@@ -5,6 +5,7 @@ import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
 import { getRoutes } from '@i18n/routes';
 import { formatDateRange } from '@i18n/date';
+import { trackAttributes } from '@lib/analytics/events';
 
 export const EducationList = ({ lang }: { lang: Locale }) => {
   const dictionary = getDictionary(lang);
@@ -28,7 +29,14 @@ export const EducationList = ({ lang }: { lang: Locale }) => {
               <p>{item.description[lang]}</p>
             </div>
             <div className='flex justify-end'>
-              <Link href={routes.educationDetail(item.id)}>
+              <Link
+                href={routes.educationDetail(item.id)}
+                {...trackAttributes('detail_click', {
+                  item_type: 'education',
+                  item_id: item.id,
+                  click_location: 'list'
+                })}
+              >
                 {dictionary.details}
                 <span className='sr-only'>: {item.name[lang]}</span>
                 <span aria-hidden='true'> &gt;&gt;</span>

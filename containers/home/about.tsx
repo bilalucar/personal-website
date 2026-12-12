@@ -3,6 +3,12 @@ import { ExternalLink } from '@components/link/external-link';
 import { Section } from '@components/section';
 import type { Locale, Localized } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
+import { trackAttributes } from '@lib/analytics/events';
+
+const webmasterKitchenTrack = trackAttributes('social_click', {
+  platform: 'webmaster_kitchen',
+  click_location: 'about'
+});
 
 const content: Localized<ReactNode> = {
   tr: (
@@ -28,7 +34,7 @@ const content: Localized<ReactNode> = {
         Üniversiteye devam ederken Isparta&apos;da TEKNOVOL adında bir dijital ajansta part-time olarak çalıştım.
         TEKNOVOL&apos;de WordPress başta olmak üzere HTML, CSS, JS, SEO alanlarında çalıştım. Çalışmalarımdan
         öğrendiklerimi bu ajansın bir projesi olan{' '}
-        <ExternalLink href='https://webmaster.kitchen/author/bilal' lang='tr'>
+        <ExternalLink href='https://webmaster.kitchen/author/bilal' lang='tr' track={webmasterKitchenTrack}>
           webmaster.kitchen
         </ExternalLink>{' '}
         &apos;de makale olarak yazdım. Web ile ilgili konularda aylık toplantıların yapıldığı, yeni teknolojilerin
@@ -81,7 +87,7 @@ const content: Localized<ReactNode> = {
       <p>
         While at university, I worked part-time at TEKNOVOL, a digital agency in Isparta, mainly on WordPress as well as
         HTML, CSS, JS and SEO. I shared what I learned as articles on{' '}
-        <ExternalLink href='https://webmaster.kitchen/author/bilal' lang='en'>
+        <ExternalLink href='https://webmaster.kitchen/author/bilal' lang='en' track={webmasterKitchenTrack}>
           webmaster.kitchen
         </ExternalLink>
         , one of the agency&apos;s projects. We also organized Webmaster Meetups, monthly gatherings on web topics where

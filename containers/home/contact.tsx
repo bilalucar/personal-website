@@ -2,6 +2,10 @@ import type { ReactNode } from 'react';
 import { Section } from '@components/section';
 import type { Locale, Localized } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
+import { trackAttributes } from '@lib/analytics/events';
+
+const emailTrack = trackAttributes('social_click', { platform: 'email', click_location: 'contact' });
+const phoneTrack = trackAttributes('social_click', { platform: 'phone', click_location: 'contact' });
 
 const content: Localized<ReactNode> = {
   tr: (
@@ -12,10 +16,12 @@ const content: Localized<ReactNode> = {
         bulunabilirsiniz.
       </p>
       <p>
-        <a href='mailto:ucarbilal@outlook.com'>ucarbilal@outlook.com</a>
+        <a href='mailto:ucarbilal@outlook.com' {...emailTrack}>
+          ucarbilal@outlook.com
+        </a>
       </p>
       <p>
-        <a href='tel:+905398651530' className='bold'>
+        <a href='tel:+905398651530' className='bold' {...phoneTrack}>
           +90 539 865 1530
         </a>
       </p>
@@ -29,10 +35,12 @@ const content: Localized<ReactNode> = {
         to tell me about your projects, share your ideas or propose a collaboration.
       </p>
       <p>
-        <a href='mailto:ucarbilal@outlook.com'>ucarbilal@outlook.com</a>
+        <a href='mailto:ucarbilal@outlook.com' {...emailTrack}>
+          ucarbilal@outlook.com
+        </a>
       </p>
       <p>
-        <a href='tel:+905398651530' className='bold'>
+        <a href='tel:+905398651530' className='bold' {...phoneTrack}>
           +90 539 865 1530
         </a>
       </p>

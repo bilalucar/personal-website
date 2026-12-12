@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import type { Locale, Localized } from '@i18n/config';
 
 const content: Localized<ReactNode> = {
@@ -28,12 +29,15 @@ export const Intro = ({ lang }: { lang: Locale }) => {
     <section className='max-w-6xl mx-auto'>
       <div className='flex flex-col md:flex-row md:items-start gap-6'>
         <div className='w-full md:w-1/3 flex justify-center md:justify-start'>
-          <h1
-            className='w-[200px] h-[200px] bg-no-repeat bg-top bg-[length:200px_200px] rounded-full indent-[-9999px]'
-            style={{ backgroundImage: `url(/images/logo.jpg)` }}
-          >
-            Front-end, JavaScript Developer - Bilal Uçar
-          </h1>
+          <h1 className='sr-only'>Front-end, JavaScript Developer - Bilal Uçar</h1>
+          <Image
+            src='/images/logo.jpg'
+            alt='Bilal Uçar'
+            width={200}
+            height={200}
+            priority
+            className='w-[200px] h-[200px] object-cover object-top rounded-full'
+          />
         </div>
 
         <div className='w-full md:w-2/3 space-y-4'>{content[lang]}</div>

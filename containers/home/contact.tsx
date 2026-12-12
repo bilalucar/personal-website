@@ -42,5 +42,9 @@ const content: Localized<ReactNode> = {
 };
 
 export const Contact = ({ lang }: { lang: Locale }) => {
-  return <Section title={getDictionary(lang).home.contact}>{content[lang]}</Section>;
+  return (
+    <Section title={getDictionary(lang).home.contact} id='contact'>
+      {content[lang]}
+    </Section>
+  );
 };

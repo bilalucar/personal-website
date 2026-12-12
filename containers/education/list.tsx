@@ -11,12 +11,13 @@ export const EducationList = ({ lang }: { lang: Locale }) => {
   const routes = getRoutes(lang);
 
   return (
-    <main className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
+    <main id='main' className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
+      <h1 className='sr-only'>{dictionary.menu.education}</h1>
       {EDUCATION.map((item, index) => {
         const date = formatDateRange(lang, item.start, item.end);
 
         return (
-          <Section title={item.name[lang]} img={item.img.src} key={index}>
+          <Section title={item.name[lang]} img={item.img.src} priority={index === 0} key={index}>
             <div className='flex flex-col gap-4'>
               <p>
                 <b>
@@ -27,7 +28,11 @@ export const EducationList = ({ lang }: { lang: Locale }) => {
               <p>{item.description[lang]}</p>
             </div>
             <div className='flex justify-end'>
-              <Link href={routes.educationDetail(item.id)}>{dictionary.details}</Link>
+              <Link href={routes.educationDetail(item.id)}>
+                {dictionary.details}
+                <span className='sr-only'>: {item.name[lang]}</span>
+                <span aria-hidden='true'> &gt;&gt;</span>
+              </Link>
             </div>
           </Section>
         );

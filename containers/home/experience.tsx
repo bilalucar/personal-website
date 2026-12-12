@@ -1,4 +1,5 @@
 import { Section } from '@components/section';
+import Image from 'next/image';
 import Link from 'next/link';
 import { EXPERIENCES } from '@constants/experience';
 import type { Locale } from '@i18n/config';
@@ -13,7 +14,14 @@ export const Experience = ({ lang }: { lang: Locale }) => {
       <div className='grid grid-cols-2 md:grid-cols-3 gap-6'>
         {EXPERIENCES.map((item, index) => (
           <Link key={index} href={routes.experienceDetail(item.id)}>
-            <img src={item.img.src} alt={item.img.alt} className='rounded-lg object-contain w-full' />
+            <Image
+              src={item.img.src}
+              alt={item.img.alt}
+              width={1600}
+              height={1000}
+              sizes='(min-width: 1280px) 229px, (min-width: 768px) 20vw, 50vw'
+              className='rounded-lg object-contain w-full h-auto'
+            />
           </Link>
         ))}
       </div>

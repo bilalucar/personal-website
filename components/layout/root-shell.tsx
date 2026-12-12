@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Locale } from '@i18n/config';
+import { getDictionary } from '@i18n/dictionaries';
 import { Header } from '@components/layout/header';
 import { Footer } from '@components/layout/footer';
 import { SiteAnalytics } from '@components/layout/analytics';
@@ -8,9 +9,12 @@ export const RootShell = ({ lang, children }: { lang: Locale; children: ReactNod
   return (
     <html lang={lang}>
       <body>
+        <a href='#main' className='skip-link'>
+          {getDictionary(lang).a11y.skipToContent}
+        </a>
         <div className='flex flex-col h-screen'>
           <Header lang={lang} />
-          <div className='flex flex-col flex-1 bg-muted'>{children}</div>
+          <div className='flex flex-col flex-1'>{children}</div>
           <Footer lang={lang} />
         </div>
       </body>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ExternalLink } from '@components/link/external-link';
 import type { Localized } from '@i18n/config';
 
 export type Education = {
@@ -41,9 +42,9 @@ export const EDUCATION: Education[] = [
             <>
               <p>Süleyman Demirel Üniversitesi ‘nde Bilgisayar Mühendisliği bölümünü bitirdim.</p>
               <p>
-                <a href='/files/lisans-ders-icerikleri.pdf' target='_blank' rel='noopener'>
+                <ExternalLink href='/files/lisans-ders-icerikleri.pdf' lang='tr'>
                   Lisans ders içerikleri (PDF)
-                </a>
+                </ExternalLink>
               </p>
             </>
           ),
@@ -51,9 +52,9 @@ export const EDUCATION: Education[] = [
             <>
               <p>I graduated from Süleyman Demirel University with a degree in Computer Engineering.</p>
               <p>
-                <a href='/files/lisans-ders-icerikleri.pdf' target='_blank' rel='noopener' hrefLang='tr'>
+                <ExternalLink href='/files/lisans-ders-icerikleri.pdf' hrefLang='tr' lang='en'>
                   Undergraduate course contents (PDF, Turkish)
-                </a>
+                </ExternalLink>
               </p>
             </>
           )
@@ -64,7 +65,7 @@ export const EDUCATION: Education[] = [
         content: {
           tr: (
             <>
-              <h2 className='text-lg font-bold'>Bilişim Mucitleri</h2>
+              <h3 className='text-lg font-bold'>Bilişim Mucitleri</h3>
               <p>
                 Üniversitedeyken 28 Kasım 2016 – 3 Aralık 2016 tarihleri arasında Bilişim Mucitleri Eğitimi‘ne katıldım.
                 Bilişim Mucitleri, Habitat Derneği ve Samsung &apos;un ülkemizdeki mobil yazılımcı sayısını arttırmak ve
@@ -74,7 +75,7 @@ export const EDUCATION: Education[] = [
                 öğrettim.
               </p>
               <br />
-              <h2 className='text-lg font-bold'>AB2017 / Aksaray - Modern Web ve PHP</h2>
+              <h3 className='text-lg font-bold'>AB2017 / Aksaray - Modern Web ve PHP</h3>
               <p>
                 Üniversitelerde bilgi teknolojileri konusunda ilgili grupları bir araya getirerek, bilgi
                 teknolojilerinde ulusal altyapı, araştırma ve geliştirme, üretim, eğitim ve kullanım alanlarını tüm
@@ -93,7 +94,7 @@ export const EDUCATION: Education[] = [
           ),
           en: (
             <>
-              <h2 className='text-lg font-bold'>Bilişim Mucitleri</h2>
+              <h3 className='text-lg font-bold'>Bilişim Mucitleri</h3>
               <p>
                 While at university, I attended the Bilişim Mucitleri (IT Inventors) training between 28 November and 3
                 December 2016. Bilişim Mucitleri is a project created jointly by the Habitat Association and Samsung to
@@ -103,7 +104,7 @@ export const EDUCATION: Education[] = [
                 trainings I gave.
               </p>
               <br />
-              <h2 className='text-lg font-bold'>AB2017 / Aksaray - Modern Web and PHP</h2>
+              <h3 className='text-lg font-bold'>AB2017 / Aksaray - Modern Web and PHP</h3>
               <p>
                 Every year, Akademik Bilişim (Academic Informatics) courses and conferences bring together university
                 groups working on information technologies to present and discuss national infrastructure, research and

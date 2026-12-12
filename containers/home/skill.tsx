@@ -1,5 +1,5 @@
 import { Section } from '@components/section';
-import { Tag } from '@components/tag';
+import { TagList } from '@components/tag';
 import type { Locale, Localized } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
 
@@ -14,14 +14,14 @@ export const Skill = ({ lang }: { lang: Locale }) => {
   return (
     <Section title={home.skills}>
       <div>
-        <h4 className='text-xl font-semibold mb-2'>Front-end Development</h4>
+        <h3 className='text-xl font-semibold mb-2'>Front-end Development</h3>
         <p>{description[lang]}</p>
       </div>
 
       <div>
-        <p className='font-bold mb-2'>{home.skillList}</p>
-        <div className='flex flex-wrap gap-2'>
-          {[
+        <h3 className='font-bold mb-2'>{home.skillList}</h3>
+        <TagList
+          tags={[
             'JavaScript',
             'TypeScript',
             'HTML',
@@ -36,16 +36,14 @@ export const Skill = ({ lang }: { lang: Locale }) => {
             'JSP',
             'MySQL',
             'Git'
-          ].map((tag) => (
-            <Tag key={tag} tag={tag} />
-          ))}
-        </div>
+          ]}
+        />
       </div>
 
       <div>
-        <p className='font-bold mb-2'>{home.software}</p>
-        <div className='flex flex-wrap gap-2'>
-          {[
+        <h3 className='font-bold mb-2'>{home.software}</h3>
+        <TagList
+          tags={[
             'MacOS',
             'Webstorm',
             'Google Chrome',
@@ -62,10 +60,8 @@ export const Skill = ({ lang }: { lang: Locale }) => {
             'GitHub',
             'GitLab',
             'Zsh'
-          ].map((tag) => (
-            <Tag key={tag} tag={tag} />
-          ))}
-        </div>
+          ]}
+        />
       </div>
     </Section>
   );

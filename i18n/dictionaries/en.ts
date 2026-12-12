@@ -5,7 +5,6 @@ export const en: Dictionary = {
     home: 'Home',
     experience: 'Experience',
     education: 'Education',
-    cv: 'CV (TR)',
     contact: 'Contact'
   },
   languageSwitcher: {

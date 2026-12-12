@@ -15,7 +15,6 @@ export const Header = ({ lang }: { lang: Locale }) => {
     { text: menu.experience, path: routes.experience },
     { text: menu.education, path: routes.education },
     // { text: 'Blog', path: '/blog' },
-    { text: menu.cv, path: '/files/bilal-ucar-cv.pdf' },
     { text: menu.contact, path: routes.contact }
   ];
 
@@ -25,12 +24,7 @@ export const Header = ({ lang }: { lang: Locale }) => {
         <ul className='flex flex-wrap items-center justify-center text-background'>
           {menuItems.map((item, index) => (
             <li key={index}>
-              <Link
-                href={item.path}
-                className={linkClassName}
-                target={item.path.endsWith('.pdf') ? '_blank' : '_self'}
-                rel={item.path.endsWith('.pdf') ? 'noopener noreferrer' : undefined}
-              >
+              <Link href={item.path} className={linkClassName}>
                 {item.text}
               </Link>
             </li>

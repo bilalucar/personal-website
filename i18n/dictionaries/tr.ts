@@ -3,7 +3,6 @@ export const tr = {
     home: 'Anasayfa',
     experience: 'İş Deneyimi',
     education: 'Eğitim',
-    cv: 'CV',
     contact: 'İletişim'
   },
   languageSwitcher: {

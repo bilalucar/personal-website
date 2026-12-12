@@ -1,8 +1,11 @@
+import type { ReactNode } from 'react';
 import { Section } from '@components/section';
+import type { Locale, Localized } from '@i18n/config';
+import { getDictionary } from '@i18n/dictionaries';
 
-export const About = () => {
-  return (
-    <Section title='Hakkımda'>
+const content: Localized<ReactNode> = {
+  tr: (
+    <>
       <p>
         İlkokul&apos;da babamın eve bilgisayar almasıyla birlikte büyüklerin her bayram sorduğu o standart soru olan
         &#34;Büyüyünce ne olmak istiyorsun?&#34; sorusuna yanıt bulmuştum. Bilgisayar başında saatlerce vakit geçirip
@@ -57,6 +60,67 @@ export const About = () => {
       </p>
 
       <p>Şu an Letgo&apos;da Sr. Front-end Engineer rolünde çalışıyorum.</p>
-    </Section>
-  );
+    </>
+  ),
+  en: (
+    <>
+      <p>
+        When my father bought a computer for our home while I was in primary school, I found my answer to the standard
+        question adults asked at every holiday: &#34;What do you want to be when you grow up?&#34; I spent hours at the
+        computer without ever getting bored, setting up free websites and pasting in ready-made HTML code to design
+        websites of my own.
+      </p>
+
+      <p>
+        In high school I took it a step further and worked with platforms such as WordPress and Blogger. I kept learning
+        by modifying ready-made designs and code with HTML, CSS, JavaScript and PHP.
+      </p>
+
+      <p>
+        I studied Computer Engineering at Süleyman Demirel University, where I worked with a variety of programming
+        languages and technologies. During university, I made a point of attending industry-related trainings and
+        events.
+      </p>
+
+      <p>
+        While at university, I worked part-time at TEKNOVOL, a digital agency in Isparta, mainly on WordPress as well as
+        HTML, CSS, JS and SEO. I shared what I learned as articles on{' '}
+        <a
+          href='https://webmaster.kitchen/author/bilal'
+          className='hover:underline'
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          webmaster.kitchen
+        </a>
+        , one of the agency&apos;s projects. We also organized Webmaster Meetups, monthly gatherings on web topics where
+        new technologies were discussed, and I was actively involved as an organizer.
+      </p>
+
+      <p>
+        After graduating, I joined Testinium, where I had done my internship. I worked with technologies such as
+        Angular, React, Webpack, SCSS and ES6, and played an active role in developing SaaS products such as Testinium,
+        Loadium and Oobeya.
+      </p>
+
+      <p>
+        After about two years at Testinium, I moved into e-commerce with GittiGidiyor, where I got to know technologies
+        such as Next.js, React, GraphQL, Styled Components, Jest and Storybook. I also gained a basic understanding of
+        Docker and Kubernetes.
+      </p>
+
+      <p>
+        I then worked at sahibinden.com as a Sr. Front-end Developer, supporting projects across several teams,
+        primarily those of the payments team, with a particular focus on developing and strengthening payment flows. On
+        the payments team, I successfully delivered Masterpass integrations across a range of payment pages. I also
+        gained in-depth expertise in key payment integrations such as Virtual POS, İyzico and Asseco.
+      </p>
+
+      <p>I currently work at Letgo as a Sr. Front-end Engineer.</p>
+    </>
+  )
+};
+
+export const About = ({ lang }: { lang: Locale }) => {
+  return <Section title={getDictionary(lang).home.about}>{content[lang]}</Section>;
 };

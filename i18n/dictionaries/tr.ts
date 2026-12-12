@@ -6,8 +6,7 @@ export const tr = {
     contact: 'İletişim'
   },
   languageSwitcher: {
-    label: 'EN',
-    title: 'English'
+    label: 'Dil seçimi'
   },
   home: {
     experience: 'İş Deneyimi',

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ExternalLink } from '@components/link/external-link';
+import { LanguageSwitcher } from '@components/layout/language-switcher';
 import { PROFILE } from '@constants/profile';
 import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
@@ -31,6 +32,8 @@ export const Footer = ({ lang }: { lang: Locale }) => {
           LinkedIn
         </ExternalLink>
       </div>
+
+      <LanguageSwitcher lang={lang} className='mb-2 md:mb-0' />
 
       <div className='text-center md:text-right'>
         © {new Date().getFullYear()} <Link href={getRoutes(lang).home}>Bilal Uçar</Link>. {footer.rights}

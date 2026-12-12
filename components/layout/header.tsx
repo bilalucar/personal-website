@@ -1,7 +1,6 @@
 import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
 import { getRoutes } from '@i18n/routes';
-import { LanguageSwitcher } from '@components/layout/language-switcher';
 import { NavLink } from '@components/layout/nav-link';
 
 const linkClassName =
@@ -30,9 +29,6 @@ export const Header = ({ lang }: { lang: Locale }) => {
               </NavLink>
             </li>
           ))}
-          <li>
-            <LanguageSwitcher lang={lang} className={linkClassName} />
-          </li>
         </ul>
       </nav>
     </header>

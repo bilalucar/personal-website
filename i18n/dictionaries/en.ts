@@ -8,8 +8,7 @@ export const en: Dictionary = {
     contact: 'Contact'
   },
   languageSwitcher: {
-    label: 'TR',
-    title: 'Türkçe'
+    label: 'Language'
   },
   home: {
     experience: 'Experience',

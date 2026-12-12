@@ -25,6 +25,15 @@ export const tr = {
   },
   footer: {
     rights: 'Tüm hakları saklıdır.'
+  },
+  seo: {
+    homeTitle: 'Bilal Uçar - Front-end Geliştirici | JavaScript | Angular',
+    homeDescription:
+      'Angular, React, JavaScript, SCSS, Ionic, Firebase gibi teknolojileri kullanıyorum. Front-end alanında kendimi geliştirmeye çalışıyorum.',
+    experienceDescription: (companies: string) =>
+      `Bilal Uçar'ın iş deneyimi: ${companies}. Pozisyonlar, çalışma tarihleri ve kullanılan teknolojiler.`,
+    educationDescription: (schools: string) => `Bilal Uçar'ın eğitimi: ${schools}.`,
+    educationDetailDescription: (name: string, date: string) => `Bilal Uçar'ın eğitimi: ${name} (${date}).`
   }
 };
 

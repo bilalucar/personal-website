@@ -40,11 +40,21 @@ export const EDUCATION: Education[] = [
           tr: (
             <>
               <p>Süleyman Demirel Üniversitesi ‘nde Bilgisayar Mühendisliği bölümünü bitirdim.</p>
+              <p>
+                <a href='/files/lisans-ders-icerikleri.pdf' target='_blank' rel='noopener'>
+                  Lisans ders içerikleri (PDF)
+                </a>
+              </p>
             </>
           ),
           en: (
             <>
               <p>I graduated from Süleyman Demirel University with a degree in Computer Engineering.</p>
+              <p>
+                <a href='/files/lisans-ders-icerikleri.pdf' target='_blank' rel='noopener' hrefLang='tr'>
+                  Undergraduate course contents (PDF, Turkish)
+                </a>
+              </p>
             </>
           )
         }

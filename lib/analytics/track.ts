@@ -1,4 +1,5 @@
 import { buildEventParams, type CommonParams, type EventName, type EventParamsMap, type Lang } from './events';
+import { hasAnalyticsConsent } from '@lib/consent/store';
 import { providers } from './providers';
 
 const DEBUG_QUERY_PARAM = 'analytics_debug';
@@ -40,13 +41,16 @@ const getCommonParams = (): CommonParams => ({
 
 /**
  * Sends an event to every provider. Safe to call anywhere on the client: it
- * never throws, and does nothing on the server or when analytics is blocked.
+ * never throws, and does nothing on the server, without analytics consent or
+ * when analytics is blocked.
  */
 export const trackEvent = <Name extends EventName>(
   name: Name,
   params: EventParamsMap[Name] | Record<string, string>
 ) => {
-  if (typeof window === 'undefined') {
+  // No consent, no event. Checked first, so that nothing (not even the debug
+  // flag in sessionStorage) is written before the visitor accepts.
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) {
     return;
   }
 

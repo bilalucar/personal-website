@@ -78,3 +78,9 @@ export const getEducationBreadcrumbJsonLd = (lang: Locale, id?: string) => {
 
   return getBreadcrumbJsonLd(lang, crumbs);
 };
+
+export const getPrivacyBreadcrumbJsonLd = (lang: Locale) =>
+  getBreadcrumbJsonLd(lang, [{ name: getDictionary(lang).legal.privacyTitle, path: (r) => r.privacy }]);
+
+export const getCookiePolicyBreadcrumbJsonLd = (lang: Locale) =>
+  getBreadcrumbJsonLd(lang, [{ name: getDictionary(lang).legal.cookiePolicy, path: (r) => r.cookiePolicy }]);

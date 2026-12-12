@@ -17,7 +17,9 @@ const pages: PathOf[] = [
     ({ id }): PathOf =>
       (routes) =>
         routes.educationDetail(id)
-  )
+  ),
+  (routes) => routes.privacy,
+  (routes) => routes.cookiePolicy
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

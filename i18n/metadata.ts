@@ -182,3 +182,25 @@ export const getEducationDetailMetadata = (lang: Locale, id: string): Metadata =
     description
   });
 };
+
+export const getPrivacyMetadata = (lang: Locale) => {
+  const { legal, seo } = getDictionary(lang);
+
+  return getPageMetadata({
+    lang,
+    path: (routes) => routes.privacy,
+    title: legal.privacyTitle,
+    description: seo.privacyDescription
+  });
+};
+
+export const getCookiePolicyMetadata = (lang: Locale) => {
+  const { legal, seo } = getDictionary(lang);
+
+  return getPageMetadata({
+    lang,
+    path: (routes) => routes.cookiePolicy,
+    title: legal.cookiePolicy,
+    description: seo.cookiePolicyDescription
+  });
+};

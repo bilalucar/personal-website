@@ -1,13 +1,14 @@
-import Link from 'next/link';
 import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
 import { getRoutes } from '@i18n/routes';
 import { LanguageSwitcher } from '@components/layout/language-switcher';
+import { NavLink } from '@components/layout/nav-link';
 
-const linkClassName = 'inline-block px-2 py-2 sm:p-4 text-white';
+const linkClassName =
+  'inline-block whitespace-nowrap px-2 py-2 sm:p-4 text-white aria-[current=page]:underline underline-offset-4';
 
 export const Header = ({ lang }: { lang: Locale }) => {
-  const { menu } = getDictionary(lang);
+  const { menu, a11y } = getDictionary(lang);
   const routes = getRoutes(lang);
 
   const menuItems = [
@@ -20,13 +21,13 @@ export const Header = ({ lang }: { lang: Locale }) => {
 
   return (
     <header className='bg-[#242526]'>
-      <nav className='flex justify-center items-center min-h-[60px] w-full'>
+      <nav aria-label={a11y.mainMenu} className='flex justify-center items-center min-h-[60px] w-full'>
         <ul className='flex flex-wrap items-center justify-center text-background'>
           {menuItems.map((item, index) => (
             <li key={index}>
-              <Link href={item.path} className={linkClassName}>
+              <NavLink href={item.path} className={linkClassName}>
                 {item.text}
-              </Link>
+              </NavLink>
             </li>
           ))}
           <li>

@@ -7,7 +7,7 @@ import { Intro } from '@containers/home/intro';
 
 export const Home = ({ lang }: { lang: Locale }) => {
   return (
-    <main className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
+    <main id='main' className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
       <Intro lang={lang} />
       <Experience lang={lang} />
       <Skill lang={lang} />

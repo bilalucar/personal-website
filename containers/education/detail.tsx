@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Section } from '@components/section';
 import { EDUCATION } from '@constants/education';
@@ -14,14 +13,18 @@ export const EducationDetail = ({ lang, id }: { lang: Locale; id: string }) => {
   }
 
   return (
-    <main className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
-      <Suspense>
-        {education.sections.map((section, index) => (
-          <Section title={section.name[lang]} img={section.img?.src} key={index}>
-            {section.content[lang]}
-          </Section>
-        ))}
-      </Suspense>
+    <main id='main' className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
+      {education.sections.map((section, index) => (
+        <Section
+          title={section.name[lang]}
+          img={section.img?.src}
+          level={index === 0 ? 1 : 2}
+          priority={index === 0}
+          key={index}
+        >
+          {section.content[lang]}
+        </Section>
+      ))}
     </main>
   );
 };

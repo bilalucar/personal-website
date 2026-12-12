@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { ExternalLink } from '@components/link/external-link';
 import type { Localized } from '@i18n/config';
 
 export type Experience = {
@@ -94,9 +95,9 @@ export const EXPERIENCES: Experience[] = [
           tr: (
             <>
               <p>
-                <a href='https://sahibinden.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://sahibinden.com' lang='tr'>
                   <b>sahibinden.com</b>
-                </a>
+                </ExternalLink>
                 , gayrimenkul, vasıta, alışveriş ürünleri ve hizmetler gibi birçok kategoride ilan ve e-ticaret
                 işlemlerinin yapıldığı online bir platformdur.
               </p>
@@ -122,9 +123,9 @@ export const EXPERIENCES: Experience[] = [
           en: (
             <>
               <p>
-                <a href='https://sahibinden.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://sahibinden.com' lang='en'>
                   <b>sahibinden.com</b>
-                </a>{' '}
+                </ExternalLink>{' '}
                 is an online platform for classified listings and e-commerce across many categories, including real
                 estate, vehicles, shopping and services.
               </p>
@@ -188,9 +189,9 @@ export const EXPERIENCES: Experience[] = [
           tr: (
             <>
               <p>
-                <a href='https://gittigidiyor.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://gittigidiyor.com' lang='tr'>
                   <b>GittiGidiyor.com</b>
-                </a>
+                </ExternalLink>
                 , eBay ailesinin bir üyesi olup, alıcılarla satıcıları buluşturan bir e-ticaret sitesidır.
               </p>
 
@@ -209,9 +210,9 @@ export const EXPERIENCES: Experience[] = [
           en: (
             <>
               <p>
-                <a href='https://gittigidiyor.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://gittigidiyor.com' lang='en'>
                   <b>GittiGidiyor.com</b>
-                </a>
+                </ExternalLink>
                 , a member of the eBay family, is an e-commerce marketplace that connects buyers and sellers.
               </p>
 
@@ -257,9 +258,9 @@ export const EXPERIENCES: Experience[] = [
           tr: (
             <>
               <p>
-                <a href='https://testinium.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://testinium.com' lang='tr'>
                   <b>Testinium</b>
-                </a>
+                </ExternalLink>
                 , test otomasyonu konusunda planlama, raporlama ve yönetim arayüzü sunan bir ürün.
               </p>
               <p>
@@ -276,9 +277,9 @@ export const EXPERIENCES: Experience[] = [
           en: (
             <>
               <p>
-                <a href='https://testinium.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://testinium.com' lang='en'>
                   <b>Testinium</b>
-                </a>{' '}
+                </ExternalLink>{' '}
                 is a product that provides planning, reporting and management interfaces for test automation.
               </p>
               <p>
@@ -304,9 +305,9 @@ export const EXPERIENCES: Experience[] = [
           tr: (
             <>
               <p>
-                <a href='https://loadium.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://loadium.com' lang='tr'>
                   <b>Loadium</b>
-                </a>
+                </ExternalLink>
                 , yük testi yapmanızı ve yaptığınız testlerin raporlanması/yönetimini sağlayan bir ürün.
               </p>
               <p>
@@ -320,9 +321,9 @@ export const EXPERIENCES: Experience[] = [
           en: (
             <>
               <p>
-                <a href='https://loadium.com' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://loadium.com' lang='en'>
                   <b>Loadium</b>
-                </a>{' '}
+                </ExternalLink>{' '}
                 is a product that lets you run load tests and report on and manage them.
               </p>
               <p>
@@ -408,9 +409,9 @@ export const EXPERIENCES: Experience[] = [
           tr: (
             <>
               <p>
-                <a href='https://teknovol.com.tr' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://teknovol.com.tr' lang='tr'>
                   Teknovol
-                </a>
+                </ExternalLink>
                 , web tasarım, SEM (Arama Motoru Reklamları), SEO (Arama Motoru Optimizasyonu), sosyal medya yönetimi,
                 sosyal medya reklamları, içerik stratejisi oluşturma ve bu oluşturulan stratejiler pazarlama bütçeleri
                 yönetimi gibi birçok alanda çalışmaktadır.
@@ -438,9 +439,9 @@ export const EXPERIENCES: Experience[] = [
           en: (
             <>
               <p>
-                <a href='https://teknovol.com.tr' target='_blank' rel='noopener noreferrer'>
+                <ExternalLink href='https://teknovol.com.tr' lang='en'>
                   Teknovol
-                </a>{' '}
+                </ExternalLink>{' '}
                 works across many areas, including web design, SEM (search engine marketing), SEO (search engine
                 optimization), social media management, social media advertising, content strategy and managing the
                 marketing budgets behind those strategies.

@@ -19,7 +19,12 @@ export const en: Dictionary = {
     about: 'About Me',
     contact: 'Contact'
   },
-  details: 'Details >>',
+  details: 'Details',
+  a11y: {
+    skipToContent: 'Skip to content',
+    newTab: '(opens in a new tab)',
+    mainMenu: 'Main menu'
+  },
   present: 'Present',
   notFound: {
     message: 'Page not found.',

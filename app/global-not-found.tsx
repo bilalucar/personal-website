@@ -16,7 +16,7 @@ export default function GlobalNotFound() {
   return (
     <html lang='tr'>
       <body>
-        <main className='min-h-screen flex flex-col items-center justify-center px-4 text-center'>
+        <main id='main' className='min-h-screen flex flex-col items-center justify-center px-4 text-center'>
           <h1 className='text-6xl font-bold'>404</h1>
 
           <p className='text-xl mt-4'>{tr.message}</p>

@@ -17,7 +17,12 @@ export const tr = {
     about: 'Hakkımda',
     contact: 'İletişim'
   },
-  details: 'Detaylar >>',
+  details: 'Detaylar',
+  a11y: {
+    skipToContent: 'İçeriğe geç',
+    newTab: '(yeni sekmede açılır)',
+    mainMenu: 'Ana menü'
+  },
   present: 'Devam Ediyor',
   notFound: {
     message: 'Sayfa bulunamadı.',

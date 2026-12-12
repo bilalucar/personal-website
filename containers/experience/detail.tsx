@@ -1,7 +1,6 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { Section } from '@components/section';
-import { Tag } from '@components/tag';
+import { TagList } from '@components/tag';
 import { EXPERIENCES } from '@constants/experience';
 import type { Locale } from '@i18n/config';
 
@@ -15,24 +14,24 @@ export const ExperienceDetail = ({ lang, id }: { lang: Locale; id: string }) => 
   }
 
   return (
-    <main className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
-      <Suspense>
-        {experience.sections.map((section, index) => (
-          <Section title={section.companyName} img={section.img.src} key={index}>
-            {section.content[lang]}
-          </Section>
-        ))}
-
-        <Section title=''>
-          <div className='flex flex-wrap gap-2'>
-            {experience.skills.map((skill) => {
-              const tag = typeof skill === 'string' ? skill : skill[lang];
-
-              return <Tag key={tag} tag={tag} />;
-            })}
-          </div>
+    <main id='main' className='flex flex-col m-5 md:m-10 lg:m-20 gap-20 items-center'>
+      {experience.sections.map((section, index) => (
+        <Section
+          title={section.companyName}
+          img={section.img.src}
+          level={index === 0 ? 1 : 2}
+          priority={index === 0}
+          key={index}
+        >
+          {section.content[lang]}
         </Section>
-      </Suspense>
+      ))}
+
+      <Section title=''>
+        {experience.skills.length > 0 && (
+          <TagList tags={experience.skills.map((skill) => (typeof skill === 'string' ? skill : skill[lang]))} />
+        )}
+      </Section>
     </main>
   );
 };

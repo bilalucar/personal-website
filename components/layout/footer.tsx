@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ExternalLink } from '@components/link/external-link';
 import { PROFILE } from '@constants/profile';
 import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
@@ -8,23 +9,27 @@ export const Footer = ({ lang }: { lang: Locale }) => {
   const { footer } = getDictionary(lang);
 
   return (
-    <footer className='flex flex-col md:flex-row justify-between items-center px-6 py-4' id='contact'>
+    <footer className='flex flex-col md:flex-row justify-between items-center px-6 py-4'>
       <div className='mb-2 md:mb-0 text-center md:text-left'>
-        <a
+        <ExternalLink
           href='https://api.whatsapp.com/send/?phone=905398651530&type=phone_number&app_absent=0'
-          target='_blank'
+          lang={lang}
           rel='nofollow noopener noreferrer'
         >
           WhatsApp
-        </a>
-        <span className='mx-2'>•</span>
-        <a href={PROFILE.github} target='_blank' rel='me noopener noreferrer'>
+        </ExternalLink>
+        <span className='mx-2' aria-hidden='true'>
+          •
+        </span>
+        <ExternalLink href={PROFILE.github} lang={lang} rel='me noopener noreferrer'>
           GitHub
-        </a>
-        <span className='mx-2'>•</span>
-        <a href={PROFILE.linkedin} target='_blank' rel='me noopener noreferrer'>
+        </ExternalLink>
+        <span className='mx-2' aria-hidden='true'>
+          •
+        </span>
+        <ExternalLink href={PROFILE.linkedin} lang={lang} rel='me noopener noreferrer'>
           LinkedIn
-        </a>
+        </ExternalLink>
       </div>
 
       <div className='text-center md:text-right'>

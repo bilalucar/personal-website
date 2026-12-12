@@ -1,6 +1,11 @@
 import Link from 'next/link';
+import type { Locale } from '@i18n/config';
+import { getDictionary } from '@i18n/dictionaries';
+import { getRoutes } from '@i18n/routes';
 
-export const Footer = () => {
+export const Footer = ({ lang }: { lang: Locale }) => {
+  const { footer } = getDictionary(lang);
+
   return (
     <footer className='flex flex-col md:flex-row justify-between items-center px-6 py-4' id='contact'>
       <div className='mb-2 md:mb-0 text-center md:text-left'>
@@ -22,7 +27,7 @@ export const Footer = () => {
       </div>
 
       <div className='text-center md:text-right'>
-        © {new Date().getFullYear()} <Link href='/'>Bilal Uçar</Link>. Tüm hakları saklıdır.
+        © {new Date().getFullYear()} <Link href={getRoutes(lang).home}>Bilal Uçar</Link>. {footer.rights}
       </div>
     </footer>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PROFILE } from '@constants/profile';
 import type { Locale } from '@i18n/config';
 import { getDictionary } from '@i18n/dictionaries';
 import { getRoutes } from '@i18n/routes';
@@ -17,11 +18,11 @@ export const Footer = ({ lang }: { lang: Locale }) => {
           WhatsApp
         </a>
         <span className='mx-2'>•</span>
-        <a href='https://github.com/bilalucar' target='_blank' rel='nofollow noopener noreferrer'>
+        <a href={PROFILE.github} target='_blank' rel='me noopener noreferrer'>
           GitHub
         </a>
         <span className='mx-2'>•</span>
-        <a href='https://www.linkedin.com/in/bilalucar' target='_blank' rel='nofollow noopener noreferrer'>
+        <a href={PROFILE.linkedin} target='_blank' rel='me noopener noreferrer'>
           LinkedIn
         </a>
       </div>

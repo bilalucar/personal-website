@@ -27,5 +27,14 @@ export const en: Dictionary = {
   },
   footer: {
     rights: 'All rights reserved.'
+  },
+  seo: {
+    homeTitle: 'Bilal Uçar - Front-end Developer | JavaScript | Angular',
+    homeDescription:
+      'I work with technologies such as Angular, React, JavaScript, SCSS, Ionic and Firebase, and I keep improving myself in front-end development.',
+    experienceDescription: (companies: string) =>
+      `Bilal Uçar's work experience at ${companies}: positions, dates and technologies used.`,
+    educationDescription: (schools: string) => `Bilal Uçar's education: ${schools}.`,
+    educationDetailDescription: (name: string, date: string) => `Bilal Uçar's education: ${name} (${date}).`
   }
 };

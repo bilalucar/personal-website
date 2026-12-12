@@ -1,9 +1,10 @@
 # Analytics
 
-The site sends page views and click events to Google Analytics 4 (`G-6JSN30ZXWX`).
-Vercel Analytics is also loaded, for page views only.
+The site sends page views and click events to Google Analytics 4 (`G-6JSN30ZXWX`), **only after the visitor accepts
+analytics cookies** (see [Consent](#consent)). Vercel Analytics is also loaded, for page views only; it is cookieless and
+does not wait for consent.
 
-- `components/layout/analytics.tsx` loads GA (`@next/third-parties/google`), Vercel Analytics and `ClickTracker`.
+- `components/layout/analytics.tsx` loads GA (through `ConsentedGoogleAnalytics`), Vercel Analytics and `ClickTracker`.
 - `lib/analytics/events.ts` is the event catalogue: event names, their typed params and pure helpers.
 - `lib/analytics/track.ts` exports `trackEvent(name, params)`, which adds the common params and sends the event to
   every provider.
@@ -31,7 +32,7 @@ destination. Other reserved names are listed in `RESERVED_PARAM_NAMES` and dropp
 | Event             | Params                                                                                                                                       | Fires on                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `menu_click`      | `link_id` (`home` / `experience` / `education` / `contact`), `link_text` (visible, translated text), `link_url`, `menu_location` (`header`)  | Header menu items.                                                                                                       |
-| `footer_click`    | `link_id` (`home`), `link_url`                                                                                                               | Footer links that are not social or contact links (the name next to ©).                                                  |
+| `footer_click`    | `link_id` (`home` / `privacy` / `cookie_policy`), `link_url`                                                                                 | Footer links that are not social or contact links (the name next to ©, the privacy and cookie policy links).             |
 | `language_switch` | `from_lang`, `to_lang`, `link_url`                                                                                                           | The footer language switcher, only on the link to the _other_ language.                                                  |
 | `detail_click`    | `item_type` (`experience` / `education`), `item_id` (e.g. `letgo`, `sdu`), `click_location` (`home` / `list`)                                | Company logos on the home page; "Details" links on the experience and education list pages.                              |
 | `social_click`    | `platform` (`github` / `linkedin` / `whatsapp` / `email` / `phone` / `webmaster_kitchen`), `click_location` (`footer` / `contact` / `about`) | Footer social links, the e-mail and phone links in the contact section, the webmaster.kitchen link in the about section. |
@@ -50,6 +51,28 @@ Keep these switched on in GA4 (Admin → Data streams → Enhanced measurement):
 | `click`         | Outbound links: company websites in the experience details, and the social links (in addition to `social_click`). |
 | `file_download` | The course content PDF on the Süleyman Demirel University education page.                                         |
 | `scroll`        | 90% scroll depth.                                                                                                 |
+
+## Consent
+
+GA runs in Google Consent Mode v2, **basic** implementation: gtag.js is not on the page until the visitor presses
+"Kabul et" / "Accept" in the cookie banner. Before that no request goes to Google and no `_ga` cookie exists.
+
+- `lib/consent/consent.ts`: the `cookie_consent` cookie (`v1.granted` / `v1.denied`, 6 months, first party) and pure
+  helpers. Bump `CONSENT_VERSION` to ask every visitor again (e.g. when a new analytics provider is added).
+- `lib/consent/store.ts`: client store (`getConsent`, `setConsent`, `useConsent`, `openConsentPreferences`).
+- `lib/analytics/google-analytics.ts`: on accept, sets the consent defaults (all four signals `denied`,
+  `wait_for_update: 500`), updates `analytics_storage` to `granted`, runs `config` with Google Signals and ad
+  personalisation off and `_ga` cookies limited to 13 months, then adds gtag.js. `ad_storage`, `ad_user_data` and
+  `ad_personalization` are never granted: the site has no ads.
+- Withdrawal ("Çerez tercihleri" / "Cookie preferences" in the footer, then reject): consent is updated to `denied`,
+  `window['ga-disable-G-6JSN30ZXWX']` stops gtag.js on the current page and every `_ga*` cookie is deleted. Hits that
+  gtag had already queued before the withdrawal may still be flushed once.
+- `trackEvent` returns immediately without consent, so `ClickTracker` sends nothing and writes nothing.
+- `components/consent/consent-banner.tsx` is the banner; `app/global-not-found.tsx` loads GA only for visitors who
+  already accepted and shows no banner.
+
+If you add a new cookie or analytics provider, update the cookie table in `containers/legal/cookie-policy.tsx`, the
+privacy notice in `containers/legal/privacy.tsx`, and bump `CONSENT_VERSION` if it needs consent.
 
 ## Adding a tracked element
 

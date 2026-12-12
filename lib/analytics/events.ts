@@ -25,7 +25,7 @@ export type EventParamsMap = {
     menu_location: 'header';
   };
   footer_click: {
-    link_id: 'home';
+    link_id: 'home' | 'privacy' | 'cookie_policy';
     link_url: string;
   };
   language_switch: {

@@ -1,6 +1,6 @@
 import { defaultLocale, Locale, locales } from './config';
 
-type Section = 'experience' | 'education';
+type Section = 'experience' | 'education' | 'privacy' | 'cookiePolicy';
 
 const prefixes: Record<Locale, string> = {
   tr: '',
@@ -8,8 +8,8 @@ const prefixes: Record<Locale, string> = {
 };
 
 const sectionSlugs: Record<Locale, Record<Section, string>> = {
-  tr: { experience: 'is-deneyimi', education: 'egitim' },
-  en: { experience: 'experience', education: 'education' }
+  tr: { experience: 'is-deneyimi', education: 'egitim', privacy: 'gizlilik', cookiePolicy: 'cerez-politikasi' },
+  en: { experience: 'experience', education: 'education', privacy: 'privacy', cookiePolicy: 'cookie-policy' }
 };
 
 export const getRoutes = (lang: Locale) => {
@@ -22,7 +22,9 @@ export const getRoutes = (lang: Locale) => {
     experience: `${prefix}/${slugs.experience}`,
     experienceDetail: (id: string) => `${prefix}/${slugs.experience}/${id}`,
     education: `${prefix}/${slugs.education}`,
-    educationDetail: (id: string) => `${prefix}/${slugs.education}/${id}`
+    educationDetail: (id: string) => `${prefix}/${slugs.education}/${id}`,
+    privacy: `${prefix}/${slugs.privacy}`,
+    cookiePolicy: `${prefix}/${slugs.cookiePolicy}`
   };
 };
 

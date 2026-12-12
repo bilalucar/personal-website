@@ -30,7 +30,27 @@ export const en: Dictionary = {
     backHome: 'Back to home page'
   },
   footer: {
-    rights: 'All rights reserved.'
+    rights: 'All rights reserved.',
+    legal: 'Legal links'
+  },
+  consent: {
+    title: 'Cookies',
+    description:
+      'With your permission, I use Google Analytics cookies to understand how the site is used. No ads; these cookies are not loaded unless you accept.',
+    policyLink: 'Cookie policy',
+    accept: 'Accept',
+    reject: 'Reject',
+    close: 'Close',
+    current: 'Your current choice:',
+    currentGranted: 'Accepted.',
+    currentDenied: 'Rejected.'
+  },
+  legal: {
+    privacy: 'Privacy',
+    privacyTitle: 'Privacy Notice',
+    cookiePolicy: 'Cookie Policy',
+    cookiePreferences: 'Cookie preferences',
+    lastUpdated: 'Last updated:'
   },
   seo: {
     homeTitle: 'Bilal Uçar - Front-end Developer | JavaScript | Angular',
@@ -39,6 +59,10 @@ export const en: Dictionary = {
     experienceDescription: (companies: string) =>
       `Bilal Uçar's work experience at ${companies}: positions, dates and technologies used.`,
     educationDescription: (schools: string) => `Bilal Uçar's education: ${schools}.`,
-    educationDetailDescription: (name: string, date: string) => `Bilal Uçar's education: ${name} (${date}).`
+    educationDetailDescription: (name: string, date: string) => `Bilal Uçar's education: ${name} (${date}).`,
+    privacyDescription:
+      'Which personal data bilalucar.com processes, why and on what legal basis, and your rights under KVKK and the GDPR.',
+    cookiePolicyDescription:
+      'Which cookies bilalucar.com uses, how long they are kept and how to change your cookie preferences.'
   }
 };

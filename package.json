@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "test": "node --test 'lib/**/*.test.mjs'"
+    "test": "node --test 'lib/**/*.test.mjs'",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun --config=lighthouserc.cjs",
+    "quality": "npm run lint && npm test && npm run build && npm run test:e2e && npm run lhci"
   },
   "engines": {
     "node": ">=22"
@@ -19,6 +22,9 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",

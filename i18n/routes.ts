@@ -1,6 +1,6 @@
 import { defaultLocale, Locale, locales } from './config';
 
-type Section = 'experience' | 'education' | 'privacy' | 'cookiePolicy';
+type Section = 'projects' | 'experience' | 'education' | 'privacy' | 'cookiePolicy';
 
 const prefixes: Record<Locale, string> = {
   tr: '',
@@ -8,8 +8,20 @@ const prefixes: Record<Locale, string> = {
 };
 
 const sectionSlugs: Record<Locale, Record<Section, string>> = {
-  tr: { experience: 'is-deneyimi', education: 'egitim', privacy: 'gizlilik', cookiePolicy: 'cerez-politikasi' },
-  en: { experience: 'experience', education: 'education', privacy: 'privacy', cookiePolicy: 'cookie-policy' }
+  tr: {
+    projects: 'projeler',
+    experience: 'is-deneyimi',
+    education: 'egitim',
+    privacy: 'gizlilik',
+    cookiePolicy: 'cerez-politikasi'
+  },
+  en: {
+    projects: 'projects',
+    experience: 'experience',
+    education: 'education',
+    privacy: 'privacy',
+    cookiePolicy: 'cookie-policy'
+  }
 };
 
 export const getRoutes = (lang: Locale) => {
@@ -19,6 +31,8 @@ export const getRoutes = (lang: Locale) => {
   return {
     home: prefix || '/',
     contact: `${prefix || '/'}#contact`,
+    projects: `${prefix}/${slugs.projects}`,
+    projectDetail: (id: string) => `${prefix}/${slugs.projects}/${id}`,
     experience: `${prefix}/${slugs.experience}`,
     experienceDetail: (id: string) => `${prefix}/${slugs.experience}/${id}`,
     education: `${prefix}/${slugs.education}`,

@@ -10,9 +10,11 @@
 
 export type Lang = 'tr' | 'en';
 
-export type ItemType = 'experience' | 'education';
+export type ItemType = 'project' | 'experience' | 'education';
 
-export type MenuLinkId = 'home' | 'experience' | 'education' | 'contact';
+export type MenuLinkId = 'home' | 'projects' | 'experience' | 'education' | 'contact';
+
+export type ProjectLinkId = 'download' | 'source';
 
 export type SocialPlatform = 'github' | 'linkedin' | 'whatsapp' | 'email' | 'phone' | 'webmaster_kitchen';
 
@@ -38,6 +40,11 @@ export type EventParamsMap = {
     item_id: string;
     click_location: 'home' | 'list';
   };
+  project_link_click: {
+    link_id: ProjectLinkId;
+    item_id: string;
+    link_url: string;
+  };
   social_click: {
     platform: SocialPlatform;
     click_location: 'footer' | 'contact' | 'about';
@@ -56,6 +63,7 @@ export const EVENT_NAMES = [
   'footer_click',
   'language_switch',
   'detail_click',
+  'project_link_click',
   'social_click',
   'skip_link_click',
   'not_found_click'

@@ -1,6 +1,7 @@
 export const tr = {
   menu: {
     home: 'Anasayfa',
+    projects: 'Projeler',
     experience: 'İş Deneyimi',
     education: 'Eğitim',
     contact: 'İletişim'
@@ -9,6 +10,7 @@ export const tr = {
     label: 'Dil seçimi'
   },
   home: {
+    projects: 'Projeler',
     experience: 'İş Deneyimi',
     skills: 'Yeteneklerim',
     skillList: 'Yeteneklerim',
@@ -17,6 +19,19 @@ export const tr = {
     contact: 'İletişim'
   },
   details: 'Detaylar',
+  projects: {
+    features: 'Özellikler',
+    technologies: 'Teknolojiler',
+    install: 'Kurulum',
+    screenshots: 'Ekran görüntüleri',
+    released: 'Yayın tarihi',
+    platform: 'Platform',
+    version: 'Sürüm',
+    license: 'Lisans',
+    download: 'macOS için indir',
+    source: 'GitHub’da incele',
+    openSource: 'Ücretsiz ve açık kaynak'
+  },
   a11y: {
     skipToContent: 'İçeriğe geç',
     newTab: '(yeni sekmede açılır)',
@@ -58,6 +73,8 @@ export const tr = {
       'Angular, React, JavaScript, SCSS, Ionic, Firebase gibi teknolojileri kullanıyorum. Front-end alanında kendimi geliştirmeye çalışıyorum.',
     experienceDescription: (companies: string) =>
       `Bilal Uçar'ın iş deneyimi: ${companies}. Pozisyonlar, çalışma tarihleri ve kullanılan teknolojiler.`,
+    projectsDescription: (projects: string) =>
+      `Bilal Uçar'ın geliştirdiği açık kaynak projeler: ${projects}. Özellikler, teknolojiler ve indirme bağlantıları.`,
     educationDescription: (schools: string) => `Bilal Uçar'ın eğitimi: ${schools}.`,
     educationDetailDescription: (name: string, date: string) => `Bilal Uçar'ın eğitimi: ${name} (${date}).`,
     privacyDescription:

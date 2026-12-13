@@ -17,13 +17,6 @@ const ogLocales: Localized<string> = {
   en: 'en_US'
 };
 
-const ogImage = {
-  url: PROFILE.image,
-  width: 500,
-  height: 500,
-  alt: PROFILE.name
-};
-
 const titleTemplate = `%s | ${PROFILE.name}`;
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
@@ -83,14 +76,15 @@ export const getPageMetadata = ({ lang, path, title, absoluteTitle, description 
       alternateLocale: locales.filter((item) => item !== lang).map((item) => ogLocales[item]),
       url,
       title: fullTitle,
-      description,
-      images: ogImage
+      description
+      // No `images`: each page has a generated 1200x630 `opengraph-image.tsx`,
+      // and an explicit `images` here would override it. `twitter:image` falls
+      // back to the Open Graph image.
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
-      description,
-      images: ogImage
+      description
     }
   };
 };

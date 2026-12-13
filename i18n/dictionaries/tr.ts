@@ -51,6 +51,8 @@ export const tr = {
     lastUpdated: 'Son güncelleme:'
   },
   seo: {
+    /** Shown under the name on the home page's share image. */
+    role: 'Front-end Geliştirici',
     homeTitle: 'Bilal Uçar - Front-end Geliştirici | JavaScript | Angular',
     homeDescription:
       'Angular, React, JavaScript, SCSS, Ionic, Firebase gibi teknolojileri kullanıyorum. Front-end alanında kendimi geliştirmeye çalışıyorum.',

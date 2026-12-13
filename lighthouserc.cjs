@@ -4,7 +4,7 @@
  * not fail the build; accessibility and SEO are kept strict.
  */
 const PORT = 3200;
-const pages = ['/', '/is-deneyimi', '/is-deneyimi/letgo', '/en'];
+const pages = ['/', '/is-deneyimi', '/is-deneyimi/letgo', '/projeler/deskset', '/en'];
 
 module.exports = {
   ci: {

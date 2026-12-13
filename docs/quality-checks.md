@@ -65,7 +65,7 @@ never loads, and blocks the same hosts.
 ## Lighthouse limits
 
 `lighthouserc.cjs` runs 3 times (mobile, simulated throttling) on `/`,
-`/is-deneyimi`, `/is-deneyimi/letgo` and `/en` and checks the median run.
+`/is-deneyimi`, `/is-deneyimi/letgo`, `/projeler/deskset` and `/en` and checks the median run.
 When the limits were set every category scored 1.00 on every page locally, so:
 
 - performance ≥ 0.90 (depends on the runner's CPU, so the widest margin);

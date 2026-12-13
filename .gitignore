@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 
 .idea
+
+# quality checks (playwright, lighthouse ci)
+/test-results/
+/playwright-report/
+/blob-report/
+/.lighthouseci/

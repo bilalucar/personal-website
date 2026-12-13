@@ -11,6 +11,8 @@ export type Project = {
   /** URL slug and analytics `item_id`. Never change it once published. */
   id: string;
   name: string;
+  /** A few words for the share image, e.g. "Window layout manager"; the platform is added after it. */
+  tagline: Localized<string>;
   /** One sentence for cards and the meta description. */
   summary: Localized<string>;
   /** A short paragraph for the detail page. */
@@ -48,6 +50,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'deskset',
     name: 'Deskset',
+    tagline: {
+      tr: 'Pencere düzeni yöneticisi',
+      en: 'Window layout manager'
+    },
     summary: {
       tr: 'Pencere düzenlerini birden çok ekran ve macOS masaüstü genelinde kaydedip tek kısayolla geri getiren menü çubuğu uygulaması.',
       en: 'A menu bar app that saves window layouts across multiple displays and macOS desktops and brings them back with one shortcut.'

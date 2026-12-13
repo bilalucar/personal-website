@@ -1,6 +1,7 @@
 import { EDUCATION } from '@constants/education';
 import { EXPERIENCES } from '@constants/experience';
 import { PROFILE } from '@constants/profile';
+import { PROJECTS } from '@constants/projects';
 import type { OgImageContent } from '@lib/og/image';
 import type { Locale } from './config';
 import { getDictionary } from './dictionaries';
@@ -14,6 +15,23 @@ export const getHomeOgImage = (lang: Locale): OgImageContent => ({
   title: PROFILE.name,
   subtitle: getDictionary(lang).seo.role
 });
+
+export const getProjectListOgImage = (lang: Locale): OgImageContent => ({
+  title: getDictionary(lang).menu.projects
+});
+
+export const getProjectDetailOgImage = (lang: Locale, id: string): OgImageContent => {
+  const { menu } = getDictionary(lang);
+  const project = PROJECTS.find((item) => item.id === id);
+
+  return project
+    ? {
+        eyebrow: upper(lang, menu.projects),
+        title: project.name,
+        subtitle: `${project.tagline[lang]} · ${project.platform.label}`
+      }
+    : { title: menu.projects };
+};
 
 export const getExperienceListOgImage = (lang: Locale): OgImageContent => ({
   title: getDictionary(lang).menu.experience

@@ -3,6 +3,7 @@ import type { Dictionary } from './tr';
 export const en: Dictionary = {
   menu: {
     home: 'Home',
+    projects: 'Projects',
     experience: 'Experience',
     education: 'Education',
     contact: 'Contact'
@@ -11,6 +12,7 @@ export const en: Dictionary = {
     label: 'Language'
   },
   home: {
+    projects: 'Projects',
     experience: 'Experience',
     skills: 'Skills',
     skillList: 'Skills',
@@ -19,6 +21,19 @@ export const en: Dictionary = {
     contact: 'Contact'
   },
   details: 'Details',
+  projects: {
+    features: 'Features',
+    technologies: 'Technologies',
+    install: 'Installation',
+    screenshots: 'Screenshots',
+    released: 'Released',
+    platform: 'Platform',
+    version: 'Version',
+    license: 'License',
+    download: 'Download for macOS',
+    source: 'View on GitHub',
+    openSource: 'Free and open source'
+  },
   a11y: {
     skipToContent: 'Skip to content',
     newTab: '(opens in a new tab)',
@@ -60,6 +75,8 @@ export const en: Dictionary = {
       'I work with technologies such as Angular, React, JavaScript, SCSS, Ionic and Firebase, and I keep improving myself in front-end development.',
     experienceDescription: (companies: string) =>
       `Bilal Uçar's work experience at ${companies}: positions, dates and technologies used.`,
+    projectsDescription: (projects: string) =>
+      `Open source projects built by Bilal Uçar: ${projects}. Features, technologies and download links.`,
     educationDescription: (schools: string) => `Bilal Uçar's education: ${schools}.`,
     educationDetailDescription: (name: string, date: string) => `Bilal Uçar's education: ${name} (${date}).`,
     privacyDescription:

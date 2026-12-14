@@ -13,6 +13,7 @@ export const Header = ({ lang }: { lang: Locale }) => {
 
   const menuItems: { id: MenuLinkId; text: string; path: string }[] = [
     { id: 'home', text: menu.home, path: routes.home },
+    { id: 'projects', text: menu.projects, path: routes.projects },
     { id: 'experience', text: menu.experience, path: routes.experience },
     { id: 'education', text: menu.education, path: routes.education },
     // { id: 'blog', text: 'Blog', path: '/blog' },

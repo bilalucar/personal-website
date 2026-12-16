@@ -1,16 +1,16 @@
 import { EDUCATION } from '@constants/education';
 import { EXPERIENCES } from '@constants/experience';
-import { PROFILE, SITE_URL } from '@constants/profile';
+import { KNOWS_ABOUT, PROFILE, SITE_URL } from '@constants/profile';
 import type { Locale } from './config';
 import { getDictionary } from './dictionaries';
-import { absoluteUrl, getJobTitle, type PathOf } from './metadata';
+import { absoluteUrl, getCurrentExperience, type PathOf } from './metadata';
 import { getRoutes } from './routes';
 
 /** schema.org ProfilePage + Person for the home page. Only public, professional information. */
 export const getProfilePageJsonLd = (lang: Locale) => {
   const { seo } = getDictionary(lang);
   const url = absoluteUrl(getRoutes(lang).home);
-  const current = EXPERIENCES.find((item) => !item.end);
+  const current = getCurrentExperience();
 
   return {
     '@context': 'https://schema.org',
@@ -23,17 +23,20 @@ export const getProfilePageJsonLd = (lang: Locale) => {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: PROFILE.name,
+      alternateName: [PROFILE.alternateName],
+      description: seo.personDescription,
       url,
       image: absoluteUrl(PROFILE.image),
       ...(current && {
-        jobTitle: getJobTitle(current.position),
+        jobTitle: PROFILE.jobTitle,
         worksFor: { '@type': 'Organization', name: current.companyName }
       }),
+      knowsAbout: KNOWS_ABOUT,
       alumniOf: EDUCATION.map((item) => ({
         '@type': 'CollegeOrUniversity',
         name: item.sections[0].name[lang]
       })),
-      sameAs: [PROFILE.github, PROFILE.linkedin]
+      sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.medium]
     }
   };
 };

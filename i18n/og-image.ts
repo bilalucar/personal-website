@@ -5,15 +5,16 @@ import { PROJECTS } from '@constants/projects';
 import type { OgImageContent } from '@lib/og/image';
 import type { Locale } from './config';
 import { getDictionary } from './dictionaries';
-import { getJobTitle } from './metadata';
+import { getJobTitle, getRoleLine } from './metadata';
 
 /** Text of each page's generated share image (see `opengraph-image.tsx` files). */
 
 const upper = (lang: Locale, text: string) => text.toLocaleUpperCase(lang);
 
-export const getHomeOgImage = (lang: Locale): OgImageContent => ({
+// The role line is the same in every language.
+export const getHomeOgImage = (): OgImageContent => ({
   title: PROFILE.name,
-  subtitle: getDictionary(lang).seo.role
+  subtitle: getRoleLine()
 });
 
 export const getProjectListOgImage = (lang: Locale): OgImageContent => ({

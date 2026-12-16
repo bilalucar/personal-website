@@ -46,6 +46,17 @@ export const Footer = ({ lang }: { lang: Locale }) => {
           >
             LinkedIn
           </ExternalLink>
+          <span className='mx-2' aria-hidden='true'>
+            •
+          </span>
+          <ExternalLink
+            href={PROFILE.medium}
+            lang={lang}
+            rel='me noopener noreferrer'
+            track={trackAttributes('social_click', { platform: 'medium', click_location: 'footer' })}
+          >
+            Medium
+          </ExternalLink>
         </div>
 
         <LanguageSwitcher lang={lang} className='mb-2 md:mb-0' />

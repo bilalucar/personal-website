@@ -13,6 +13,7 @@ export const en: Dictionary = {
   },
   home: {
     projects: 'Projects',
+    articles: 'Articles',
     experience: 'Experience',
     skills: 'Skills',
     skillList: 'Skills',
@@ -21,6 +22,10 @@ export const en: Dictionary = {
     contact: 'Contact'
   },
   details: 'Details',
+  articles: {
+    allOnMedium: 'All my articles on Medium',
+    languages: { tr: 'Turkish', en: 'English' }
+  },
   projects: {
     features: 'Features',
     technologies: 'Technologies',
@@ -68,11 +73,11 @@ export const en: Dictionary = {
     lastUpdated: 'Last updated:'
   },
   seo: {
-    /** Shown under the name on the home page's share image. */
-    role: 'Front-end Developer',
-    homeTitle: 'Bilal Uçar - Front-end Developer | JavaScript | Angular',
+    homeTitle: 'Bilal Uçar — Senior Frontend Engineer',
     homeDescription:
-      'I work with technologies such as Angular, React, JavaScript, SCSS, Ionic and Firebase, and I keep improving myself in front-end development.',
+      'Bilal Uçar, Senior Frontend Engineer at Letgo. Web developer since 2016, worked on sahibinden.com and GittiGidiyor with Angular, React, TypeScript and Next.js.',
+    personDescription:
+      'Senior Frontend Engineer at Letgo. Software engineer building large-scale web products with Angular, React, TypeScript and Next.js.',
     experienceDescription: (companies: string) =>
       `Bilal Uçar's work experience at ${companies}: positions, dates and technologies used.`,
     projectsDescription: (projects: string) =>

@@ -16,7 +16,7 @@ export type MenuLinkId = 'home' | 'projects' | 'experience' | 'education' | 'con
 
 export type ProjectLinkId = 'download' | 'source';
 
-export type SocialPlatform = 'github' | 'linkedin' | 'whatsapp' | 'email' | 'phone' | 'webmaster_kitchen';
+export type SocialPlatform = 'github' | 'linkedin' | 'medium' | 'whatsapp' | 'email' | 'phone' | 'webmaster_kitchen';
 
 /** Params for each event, without the common params added by `buildEventParams`. */
 export type EventParamsMap = {
@@ -45,9 +45,14 @@ export type EventParamsMap = {
     item_id: string;
     link_url: string;
   };
+  article_click: {
+    item_id: string;
+    link_url: string;
+    click_location: 'home';
+  };
   social_click: {
     platform: SocialPlatform;
-    click_location: 'footer' | 'contact' | 'about';
+    click_location: 'footer' | 'contact' | 'about' | 'articles';
   };
   skip_link_click: Record<string, never>;
   not_found_click: {
@@ -64,6 +69,7 @@ export const EVENT_NAMES = [
   'language_switch',
   'detail_click',
   'project_link_click',
+  'article_click',
   'social_click',
   'skip_link_click',
   'not_found_click'

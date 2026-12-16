@@ -135,6 +135,12 @@ export const getEducationListMetadata = (lang: Locale) => {
   });
 };
 
+/** The job with no end date. */
+export const getCurrentExperience = () => EXPERIENCES.find((item) => !item.end);
+
+/** "Senior Frontend Engineer · Letgo": the role line under the name on the home page and its share image. */
+export const getRoleLine = () => [PROFILE.jobTitle, getCurrentExperience()?.companyName].filter(Boolean).join(' · ');
+
 /** "Sr. Front-end Engineer, Full Time" -> "Sr. Front-end Engineer" */
 export const getJobTitle = (position: string) => position.split(',')[0].trim();
 
